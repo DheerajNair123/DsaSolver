@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DSA Problem Solver - Professional Learning Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 2rem;
+      line-height: 1.6;
+      color: #333;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 0;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+      overflow: hidden;
+      animation: fadeIn 0.8s ease-out;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .header {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: white;
+      padding: 3rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="white" stroke-width="0.5" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+    }
+    
+    .header-content {
+      position: relative;
+      z-index: 1;
+    }
+    
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+    
+    .subtitle {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      font-weight: 300;
+    }
+    
+    .main-content {
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 2rem;
+    }
+    
+    @media (max-width: 768px) {
+      .main-content {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+    }
+    
+    .sidebar {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 1.5rem;
+      height: fit-content;
+      border: 1px solid #e2e8f0;
+    }
+    
+    .sidebar h3 {
+      color: #1e293b;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .custom-input {
+      margin-bottom: 1.5rem;
+    }
+    
+    .custom-input label {
+      display: block;
+      font-weight: 500;
+      color: #374151;
+      margin-bottom: 0.5rem;
+    }
+    
+    textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      resize: vertical;
+      transition: all 0.3s ease;
+      font-family: inherit;
+    }
+    
+    textarea:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+    
+    .problem-button {
+      display: block;
+      width: 100%;
+      margin-bottom: 0.75rem;
+      padding: 1rem;
+      background: #ffffff;
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .problem-button:hover {
+      border-color: #3b82f6;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+    }
+    
+    .problem-button.active {
+      border-color: #3b82f6;
+      background: #eff6ff;
+    }
+    
+    .problem-title {
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 0.25rem;
+    }
+    
+    .problem-description {
+      font-size: 0.85rem;
+      color: #64748b;
+      line-height: 1.4;
+    }
+    
+    .level {
+      margin-bottom: 1.5rem;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      background: #ffffff;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    
+    .level.unlocked {
+      border-color: #10b981;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.1);
+    }
+    
+    .level-header {
+      background: #f8fafc;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    
+    .level.unlocked .level-header {
+      background: #ecfdf5;
+    }
+    
+    .level-title {
+      font-weight: 600;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    .level-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #6b7280;
+    }
+    
+    .level.unlocked .level-icon {
+      background: #10b981;
+      color: white;
+    }
+    
+    .level-content {
+      padding: 1.5rem;
+      display: none;
+    }
+    
+    .level-content.visible {
+      display: block;
+      animation: slideDown 0.3s ease-out;
+    }
+    
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .unlock-button {
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .unlock-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+    
+    .unlock-button:active {
+      transform: translateY(0);
+    }
+    
+    .hidden {
+      display: none;
+    }
+    
+    pre {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 1.5rem;
+      overflow-x: auto;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin: 1rem 0;
+      border: 1px solid #334155;
+    }
+    
+    .code-header {
+      background: #334155;
+      color: #e2e8f0;
+      padding: 0.5rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .problem-header {
+      background: #ffffff;
+      padding: 2rem;
+      border-radius: 12px;
+      border: 2px solid #e5e7eb;
+      margin-bottom: 1.5rem;
+    }
+    
+    .problem-header h2 {
+      color: #1e293b;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    .problem-header p {
+      color: #64748b;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: #64748b;
+    }
+    
+    .empty-state i {
+      font-size: 4rem;
+      color: #cbd5e1;
+      margin-bottom: 1rem;
+    }
+    
+    .status-badge {
+      padding: 0.25rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .status-locked {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    
+    .status-unlocked {
+      background: #d1fae5;
+      color: #065f46;
+    }
+    
+    .chevron {
+      transition: transform 0.3s ease;
+    }
+    
+    .chevron.rotated {
+      transform: rotate(90deg);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <div class="header-content">
+        <h1>
+          <i class="fas fa-brain"></i>
+          DSA Problem Solver
+        </h1>
+        <p class="subtitle">Master Data Structures & Algorithms through Progressive Learning</p>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div class="sidebar">
+        <h3>
+          <i class="fas fa-search"></i>
+          Problem Selection
+        </h3>
+        
+        <div class="custom-input">
+          <label for="customProblem">
+            <i class="fas fa-edit"></i>
+            Custom Problem Description
+          </label>
+          <textarea 
+            id="customProblem" 
+            rows="4" 
+            placeholder="Describe your DSA problem here... (e.g., 'Find the maximum subarray sum')"
+          ></textarea>
+        </div>
+
+        <h4 style="color: #6b7280; font-size: 0.9rem; margin-bottom: 1rem; font-weight: 500;">
+          Or select from sample problems:
+        </h4>
+        <div id="problemList"></div>
+      </div>
+
+      <div class="content-area">
+        <div id="problemContent" class="hidden">
+          <div class="problem-header">
+            <h2 id="problemTitle">
+              <i class="fas fa-target"></i>
+              <span></span>
+            </h2>
+            <p id="problemDescription"></p>
+          </div>
+
+          <div id="level1" class="level">
+            <div class="level-header" onclick="toggleLevel(1)">
+              <div class="level-title">
+                <div class="level-icon">
+                  <i class="fas fa-database"></i>
+                </div>
+                <div>
+                  <div>Level 1: Data Structures Used</div>
+                  <small style="color: #64748b; font-weight: 400;">Understanding the foundation</small>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 1rem;">
+                <span class="status-badge status-unlocked">Unlocked</span>
+                <i class="fas fa-chevron-right chevron"></i>
+              </div>
+            </div>
+            <div class="level-content" id="level1Content"></div>
+          </div>
+
+          <div id="level2" class="level">
+            <div class="level-header" onclick="toggleLevel(2)">
+              <div class="level-title">
+                <div class="level-icon">
+                  <i class="fas fa-lightbulb"></i>
+                </div>
+                <div>
+                  <div>Level 2: Intuition and Approach</div>
+                  <small style="color: #64748b; font-weight: 400;">Strategic thinking process</small>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 1rem;">
+                <span class="status-badge status-locked" id="level2Status">Locked</span>
+                <i class="fas fa-chevron-right chevron"></i>
+              </div>
+            </div>
+            <div class="level-content" id="level2Content"></div>
+          </div>
+
+          <div id="level3" class="level">
+            <div class="level-header" onclick="toggleLevel(3)">
+              <div class="level-title">
+                <div class="level-icon">
+                  <i class="fas fa-code"></i>
+                </div>
+                <div>
+                  <div>Level 3: Complete Code Solution</div>
+                  <small style="color: #64748b; font-weight: 400;">Full implementation</small>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 1rem;">
+                <span class="status-badge status-locked" id="level3Status">Locked</span>
+                <i class="fas fa-chevron-right chevron"></i>
+              </div>
+            </div>
+            <div class="level-content" id="level3Content"></div>
+          </div>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <i class="fas fa-brain"></i>
+          <h3 style="margin-bottom: 0.5rem; color: #374151;">Choose a Problem to Begin</h3>
+          <p>Select a sample problem or describe your own custom problem to start the progressive learning experience.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const sampleProblems = {
+      'two-sum': {
+        title: 'Two Sum',
+        description: 'Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.',
+        difficulty: 'Easy',
+        category: 'Array, Hash Table',
+        level1: `**Primary Data Structure: Hash Table (Dictionary/Map)**
+
+**Why Hash Table?**
+• O(1) average lookup time - We need to quickly check if a complement exists
+• Store key-value pairs - Store number as key, index as value  
+• Space-time tradeoff - Use extra space for faster lookups
+
+**Alternative Approaches:**
+• Brute Force (No extra DS): Nested loops - O(n²) time, O(1) space
+• Two Pointers: Only works if array is sorted - O(n log n) time for sorting
+
+**Hash Table Operations Needed:**
+• Insert: Store each number and its index
+• Lookup: Check if target - current_number exists
+• Access: Retrieve the stored index`,
+        level2: `**Core Insight: Complement Search**
+Instead of checking every pair, look for the "complement" of each number.
+
+**The "Aha!" Moment:**
+If we need two numbers that sum to target, and we're looking at number X, then we need to find number Y where X + Y = target, so Y = target - X.
+
+**Step-by-Step Strategy:**
+
+**1. One-Pass Hash Table Approach**
+• As we iterate through the array, for each number, check if its complement already exists in our hash table
+• If yes → we found our pair!
+• If no → store current number and index in hash table for future lookups
+
+**2. Why This Works:**
+• We're essentially asking: "Have I seen the complement of this number before?"
+• By the time we reach the second number of a valid pair, we've already stored the first number
+
+**Time Complexity:** O(n) - single pass through array
+**Space Complexity:** O(n) - hash table storage`,
+        level3: `import java.util.*;
+
+public class Solution {
+    /**
+     * Find two numbers in array that add up to target.
+     * 
+     * @param nums Array of integers
+     * @param target Target sum
+     * @return Indices of the two numbers that sum to target
+     */
+    public int[] twoSum(int[] nums, int target) {
+        // HashMap to store number -> index mapping
+        Map<Integer, Integer> numToIndex = new HashMap<>();
+        
+        for (int i = 0; i < nums.length; i++) {
+            int complement = target - nums[i];
+            
+            // Check if complement exists in our hash table
+            if (numToIndex.containsKey(complement)) {
+                return new int[]{numToIndex.get(complement), i};
+            }
+            
+            // Store current number and its index
+            numToIndex.put(nums[i], i);
+        }
+        
+        return new int[]{}; // No solution found
+    }
+    
+    // Test method
+    public static void main(String[] args) {
+        Solution solution = new Solution();
+        
+        // Test case 1
+        int[] nums1 = {2, 7, 11, 15};
+        System.out.println(Arrays.toString(solution.twoSum(nums1, 9))); // [0, 1]
+        
+        // Test case 2
+        int[] nums2 = {3, 2, 4};
+        System.out.println(Arrays.toString(solution.twoSum(nums2, 6))); // [1, 2]
+        
+        // Test case 3
+        int[] nums3 = {3, 3};
+        System.out.println(Arrays.toString(solution.twoSum(nums3, 6))); // [0, 1]
+    }
+}`
+      },
+      'valid-parentheses': {
+        title: 'Valid Parentheses',
+        description: 'Given a string s containing just the characters \'(\', \')\', \'{\', \'}\', \'[\' and \']\', determine if the input string is valid.',
+        difficulty: 'Easy',
+        category: 'String, Stack',
+        level1: `**Primary Data Structure: Stack (LIFO - Last In, First Out)**
+
+**Why Stack?**
+• Matching Pattern: Parentheses have a nested, inside-out matching pattern
+• LIFO Behavior: The last opened bracket should be the first to close
+• Natural Fit: Stack operations (push/pop) mirror opening/closing brackets
+
+**Stack Operations Needed:**
+• Push: When we encounter an opening bracket
+• Pop: When we encounter a closing bracket (to match with most recent opening)
+• Peek/Top: Check what's the most recent unmatched opening bracket
+• isEmpty: Verify all brackets are matched at the end
+
+**Why Other Data Structures Don't Work:**
+• Queue: Wrong order - would match first opening with first closing
+• Array with random access: Need LIFO behavior, not random access
+• Hash Table: No inherent ordering for matching`,
+        level2: `**Core Insight: Nested Structure**
+Valid parentheses form a properly nested structure where every opening bracket has a corresponding closing bracket in the correct order.
+
+**The Mental Model:**
+Think of it like Russian dolls (Matryoshka) - each inner doll must be completely closed before you can close the outer doll.
+
+**Step-by-Step Strategy:**
+
+**1. Stack-Based Matching**
+• For each opening bracket: Push onto stack
+• For each closing bracket: Check if it matches the most recent opening bracket
+• If they match: Pop the stack (pair is complete)
+• If they don't match: Invalid sequence
+
+**2. Validation Conditions:**
+• During processing: Never try to close when stack is empty
+• After processing: Stack should be empty (all brackets matched)
+
+**Time Complexity:** O(n) - single pass through string
+**Space Complexity:** O(n) - worst case all opening brackets`,
+        level3: `import java.util.*;
+
+public class Solution {
+    /**
+     * Determine if string has valid parentheses.
+     * 
+     * @param s String containing only parentheses characters
+     * @return true if parentheses are valid, false otherwise
+     */
+    public boolean isValid(String s) {
+        // Stack to store opening brackets
+        Stack<Character> stack = new Stack<>();
+        
+        // HashMap for matching closing to opening brackets
+        Map<Character, Character> pairs = new HashMap<>();
+        pairs.put(')', '(');
+        pairs.put('}', '{');
+        pairs.put(']', '[');
+        
+        for (char c : s.toCharArray()) {
+            if (pairs.containsKey(c)) {
+                // This is a closing bracket
+                if (stack.isEmpty() || stack.pop() != pairs.get(c)) {
+                    return false;
+                }
+            } else {
+                // This is an opening bracket
+                stack.push(c);
+            }
+        }
+        
+        // Valid only if all brackets are matched
+        return stack.isEmpty();
+    }
+    
+    // Alternative approach using switch statement
+    public boolean isValidAlternative(String s) {
+        Stack<Character> stack = new Stack<>();
+        
+        for (char c : s.toCharArray()) {
+            switch (c) {
+                case '(':
+                case '{':
+                case '[':
+                    stack.push(c);
+                    break;
+                case ')':
+                    if (stack.isEmpty() || stack.pop() != '(') return false;
+                    break;
+                case '}':
+                    if (stack.isEmpty() || stack.pop() != '{') return false;
+                    break;
+                case ']':
+                    if (stack.isEmpty() || stack.pop() != '[') return false;
+                    break;
+            }
+        }
+        
+        return stack.isEmpty();
+    }
+    
+    // Test method
+    public static void main(String[] args) {
+        Solution solution = new Solution();
+        
+        System.out.println(solution.isValid("()"));        // true
+        System.out.println(solution.isValid("()[]{}"));    // true
+        System.out.println(solution.isValid("(]"));        // false
+        System.out.println(solution.isValid("([)]"));      // false
+        System.out.println(solution.isValid("{[]}"));      // true
+    }
+}`
+      },
+      'binary-tree-inorder': {
+        title: 'Binary Tree Inorder Traversal',
+        description: 'Given the root of a binary tree, return the inorder traversal of its nodes\' values.',
+        difficulty: 'Easy',
+        category: 'Tree, DFS, Stack',
+        level1: `**Primary Data Structure: Stack (for iterative) or Recursion (for recursive)**
+
+**Why These Approaches?**
+• Recursion: Natural fit for tree traversal, matches the recursive definition
+• Stack: Simulates the recursive call stack iteratively
+• Inorder: Left → Root → Right traversal pattern
+
+**Tree Traversal Patterns:**
+• Inorder (Left, Root, Right): Often used for BSTs to get sorted order
+• Preorder (Root, Left, Right): Good for copying/serializing trees  
+• Postorder (Left, Right, Root): Good for deleting trees
+
+**Space Complexity:**
+• Recursive: O(h) where h is height (call stack)
+• Iterative: O(h) where h is height (explicit stack)`,
+        level2: `**Core Insight: Left-Root-Right Pattern**
+Inorder traversal visits nodes in a specific order: process all left subtree nodes, then current node, then all right subtree nodes.
+
+**Recursive Approach:**
+1. Recursively traverse left subtree
+2. Process current node (add to result)
+3. Recursively traverse right subtree
+
+**Iterative Approach:**
+1. Use stack to simulate recursion
+2. Go as far left as possible, pushing nodes onto stack
+3. Pop node, process it, then go to its right child
+4. Repeat until stack is empty and no more nodes
+
+**Key Insight:** The stack helps us remember where to return after processing the leftmost nodes.
+
+**Time Complexity:** O(n) - visit each node exactly once
+**Space Complexity:** O(h) - height of tree for recursion/stack`,
+        level3: `import java.util.*;
+
+// Definition for a binary tree node
+class TreeNode {
+    int val;
+    TreeNode left;
+    TreeNode right;
+    
+    TreeNode() {}
+    TreeNode(int val) { this.val = val; }
+    TreeNode(int val, TreeNode left, TreeNode right) {
+        this.val = val;
+        this.left = left;
+        this.right = right;
+    }
+}
+
+public class Solution {
+    
+    // Recursive approach
+    public List<Integer> inorderTraversal(TreeNode root) {
+        List<Integer> result = new ArrayList<>();
+        inorderHelper(root, result);
+        return result;
+    }
+    
+    private void inorderHelper(TreeNode node, List<Integer> result) {
+        if (node == null) return;
+        
+        inorderHelper(node.left, result);  // Traverse left subtree
+        result.add(node.val);              // Process current node
+        inorderHelper(node.right, result); // Traverse right subtree
+    }
+    
+    // Iterative approach using stack
+    public List<Integer> inorderTraversalIterative(TreeNode root) {
+        List<Integer> result = new ArrayList<>();
+        Stack<TreeNode> stack = new Stack<>();
+        TreeNode current = root;
+        
+        while (current != null || !stack.isEmpty()) {
+            // Go as far left as possible
+            while (current != null) {
+                stack.push(current);
+                current = current.left;
+            }
+            
+            // Process the leftmost node
+            current = stack.pop();
+            result.add(current.val);
+            
+            // Move to right subtree
+            current = current.right;
+        }
+        
+        return result;
+    }
+    
+    // Morris Traversal (O(1) space complexity)
+    public List<Integer> inorderTraversalMorris(TreeNode root) {
+        List<Integer> result = new ArrayList<>();
+        TreeNode current = root;
+        
+        while (current != null) {
+            if (current.left == null) {
+                result.add(current.val);
+                current = current.right;
+            } else {
+                // Find inorder predecessor
+                TreeNode predecessor = current.left;
+                while (predecessor.right != null && predecessor.right != current) {
+                    predecessor = predecessor.right;
+                }
+                
+                if (predecessor.right == null) {
+                    // Make current as right child of its inorder predecessor
+                    predecessor.right = current;
+                    current = current.left;
+                } else {
+                    // Revert the changes made
+                    predecessor.right = null;
+                    result.add(current.val);
+                    current = current.right;
+                }
+            }
+        }
+        
+        return result;
+    }
+    
+    // Test method
+    public static void main(String[] args) {
+        Solution solution = new Solution();
+        
+        // Create test tree: [1,null,2,3]
+        //   1
+        //    \
+        //     2
+        //    /
+        //   3
+        TreeNode root = new TreeNode(1);
+        root.right = new TreeNode(2);
+        root.right.left = new TreeNode(3);
+        
+        System.out.println("Recursive: " + solution.inorderTraversal(root));
+        System.out.println("Iterative: " + solution.inorderTraversalIterative(root));
+        System.out.println("Morris: " + solution.inorderTraversalMorris(root));
+        // Expected output: [1, 3, 2]
+    }
+}`
+      }
+    };
+
+    const problemList = document.getElementById('problemList');
+    const problemContent = document.getElementById('problemContent');
+    const emptyState = document.getElementById('emptyState');
+    const problemTitle = document.getElementById('problemTitle').querySelector('span');
+    const problemDescription = document.getElementById('problemDescription');
+    const level1Content = document.getElementById('level1Content');
+    const level2Content = document.getElementById('level2Content');
+    const level3Content = document.getElementById('level3Content');
+
+    let currentProblem = null;
+    let unlockedLevels = new Set([1]);
+    let expandedLevels = new Set();
+
+    // Initialize problem list
+    Object.entries(sampleProblems).forEach(([id, problem]) => {
+      const btn = document.createElement('button');
+      btn.className = 'problem-button';
+      btn.onclick = () => selectProblem(id);
+      
+      btn.innerHTML = `
+        <div class="problem-title">${problem.title}</div>
+        <div class="problem-description">${problem.description}</div>
+      `;
+      
+      problemList.appendChild(btn);
+    });
+
+    function selectProblem(id) {
+      // Remove active class from all buttons
+      document.querySelectorAll('.problem-button').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      
+      // Add active class to selected button
+      event.target.closest('.problem-button').classList.add('active');
+      
+      currentProblem = sampleProblems[id];
+      unlockedLevels = new Set([1]);
+      expandedLevels = new Set();
+      showProblem();
+    }
+
+    function showProblem() {
+      if (!currentProblem) return;
+
+      problemTitle.textContent = currentProblem.title;
+      problemDescription.textContent = currentProblem.description;
+      
+      // Format content with better styling
+      level1Content.innerHTML = formatContent(currentProblem.level1) + 
+        '<button class="unlock-button" onclick="unlockLevel(2)"><i class="fas fa-unlock"></i> Unlock Level 2</button>';
+      level2Content.innerHTML = formatContent(currentProblem.level2) + 
+        '<button class="unlock-button" onclick="unlockLevel(3)"><i class="fas fa-unlock"></i> Unlock Level 3</button>';
+      level3Content.innerHTML = formatContent(currentProblem.level3, true);
+
+      // Reset level states
+      resetLevelStates();
+      
+      // Show level 1 by default
+      document.getElementById('level1').classList.add('unlocked');
+      expandedLevels.add(1);
+      level1Content.classList.add('visible');
+      
+      emptyState.classList.add('hidden');
+      problemContent.classList.remove('hidden');
+    }
+
+    function formatContent(content, isCode = false) {
+      if (isCode) {
+        return `
+          <div class="code-header">
+            <i class="fas fa-code"></i>
+            Java Solution
+          </div>
+          <pre><code>${content}</code></pre>
+        `;
+      }
+      
+      return content
+        .split('\n')
+        .map(line => {
+          if (line.startsWith('**') && line.endsWith('**')) {
+            return `<h4 style="color: #1e293b; font-weight: 600; margin: 1rem 0 0.5rem 0;">${line.slice(2, -2)}</h4>`;
+          } else if (line.startsWith('•')) {
+            return `<li style="margin-left: 1rem; color: #374151;">${line.slice(1).trim()}</li>`;
+          } else if (line.trim()) {
+            return `<p style="color: #4b5563; margin-bottom: 0.5rem;">${line}</p>`;
+          }
+          return '<br>';
+        })
+        .join('');
+    }
+
+    function resetLevelStates() {
+      [1, 2, 3].forEach(level => {
+        const levelEl = document.getElementById(`level${level}`);
+        const statusEl = document.getElementById(`level${level}Status`);
+        const contentEl = document.getElementById(`level${level}Content`);
+        
+        levelEl.classList.remove('unlocked');
+        if (statusEl) {
+          statusEl.textContent = 'Locked';
+          statusEl.className = 'status-badge status-locked';
+        }
+        contentEl.classList.remove('visible');
+        
+        // Reset chevron
+        const chevron = levelEl.querySelector('.chevron');
+        if (chevron) chevron.classList.remove('rotated');
+      });
+    }
+
+    function unlockLevel(level) {
+      unlockedLevels.add(level);
+      const levelEl = document.getElementById(`level${level}`);
+      const statusEl = document.getElementById(`level${level}Status`);
+      
+      levelEl.classList.add('unlocked');
+      if (statusEl) {
+        statusEl.textContent = 'Unlocked';
+        statusEl.className = 'status-badge status-unlocked';
+      }
+      
+      // Auto-expand the newly unlocked level
+      expandedLevels.add(level);
+      const contentEl = document.getElementById(`level${level}Content`);
+      contentEl.classList.add('visible');
+      
+      const chevron = levelEl.querySelector('.chevron');
+      if (chevron) chevron.classList.add('rotated');
+    }
+
+    function toggleLevel(level) {
+      if (!unlockedLevels.has(level)) return;
+      
+      const contentEl = document.getElementById(`level${level}Content`);
+      const chevron = document.getElementById(`level${level}`).querySelector('.chevron');
+      
+      if (expandedLevels.has(level)) {
+        expandedLevels.delete(level);
+        contentEl.classList.remove('visible');
+        chevron.classList.remove('rotated');
+      } else {
+        expandedLevels.add(level);
+        contentEl.classList.add('visible');
+        chevron.classList.add('rotated');
+      }
+    }
+
+    // Custom problem handling
+    document.getElementById('customProblem').addEventListener('input', function(e) {
+      if (e.target.value.trim()) {
+        // Remove active state from problem buttons
+        document.querySelectorAll('.problem-button').forEach(btn => {
+          btn.classList.remove('active');
+        });
+        
+        // Show custom problem state
+        problemTitle.textContent = 'Custom Problem';
+        problemDescription.textContent = e.target.value;
+        
+        // Show custom problem message
+        level1Content.innerHTML = `
+          <div style="text-align: center; padding: 2rem; background: #fef3c7; border-radius: 8px; border: 1px solid #f59e0b;">
+            <i class="fas fa-lightbulb" style="font-size: 2rem; color: #d97706; margin-bottom: 1rem;"></i>
+            <h4 style="color: #92400e; margin-bottom: 0.5rem;">Custom Problem Analysis</h4>
+            <p style="color: #92400e;">This is a custom problem! The tiered assistance feature works best with predefined problems.</p>
+            <p style="color: #92400e; font-size: 0.9rem; margin-top: 1rem;">
+              For custom problems, consider breaking down your approach into:<br>
+              1. What data structures might be useful?<br>
+              2. What's the core insight or pattern?<br>
+              3. How would you implement it step by step?
+            </p>
+          </div>
+        `;
+        
+        resetLevelStates();
+        document.getElementById('level1').classList.add('unlocked');
+        expandedLevels.add(1);
+        level1Content.classList.add('visible');
+        
+        emptyState.classList.add('hidden');
+        problemContent.classList.remove('hidden');
+      } else if (!currentProblem) {
+        problemContent.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+      }
+    });
+  </script>
+</body>
+</html>
